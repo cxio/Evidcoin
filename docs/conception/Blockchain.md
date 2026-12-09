@@ -95,12 +95,11 @@ MagicHash[16:]  = 32字节原样保留    // 固定
 // Hash384: SHA-384
 TxHeader: {
     Version        uint16       // 版本号，最高位为「预发布」标记
-    HashOutputs    Hash384      // 输出项哈希树根：SHA384(...)
+    Height         uint32       // 交易所在区块高度，从 0 开始
     Timestamp      int64        // 交易时间戳（Unix 毫秒）
+    HashOutputs    Hash384      // 输出项哈希树根：SHA384(...)
     MintPKHash     [32]byte     // Coinbase 交易没有首领输入，因此需定义铸凭公钥哈希。
-    BlockHeight    uint32       // 交易所在区块高度，从 0 开始
     Minter         *MintProof   // 择优凭证，初始段无值（省略）
-    FreeData       []byte       // 自由数据（<256字节）
     BurnCoin       int64        // 销毁的交易费（50%）
     AwardSlots     [12]byte     // 兑奖槽标记。无公共服务期间置空
     CommitmentRoot [48]byte     // 见证&解锁脚本承诺根
@@ -512,6 +511,13 @@ Evidcoin:Core 是系统的轻核心，主要着眼于区块链整体的运行、
 #### 缓存器
 
 由管理层管理，缓存全链的 UTXO/UTCO 集合，供组内其它成员快速访问。
+
+
+### 脚本系统
+
+Evidcoin 采用与 Bitcoin 类似的栈脚本系统，但语法和功能更灵活强大。
+
+该系统已经剥离出来作为单独的项目，详见 [Escript 精简但准图灵完备的栈脚本](https://github.com/cxio/Escript/)。
 
 
 ### 公共服务接口
