@@ -20,6 +20,7 @@
 | 总体 | `Blockchain.md` | --- |
 | 图示 | `images/*.svg` | 服务关系、组队校验、UTXO/UTCO、交易哈希树 |
 | 示例 | `examples/*.md` | 一些常见使用场景的栈脚本示例与说明 |
+| 集成 | `Script/*.md` | `Escript` 栈脚本宿主集成说明 |
 
 
 **维护规则：**
